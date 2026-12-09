@@ -1,0 +1,7 @@
+<?php
+require_once __DIR__ . '/../includes/bootstrap.php'; require_role(['admin']);
+$pageTitle='Purok Management';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$name=trim($_POST['name']??'');if($name!==''){try{$s=$pdo->prepare("INSERT INTO puroks(name) VALUES(?)");$s->execute([$name]);flash('success','Purok added.');}catch(PDOException $e){flash('error','Purok already exists or could not be saved.');}}redirect('/admin/puroks.php');}
+$rows=$pdo->query("SELECT p.id,p.name,COUNT(r.id) AS residents FROM puroks p LEFT JOIN residents r ON r.purok_id=p.id GROUP BY p.id ORDER BY p.name")->fetchAll();
+require __DIR__.'/../includes/header.php';?>
+<div class="welcome"><div><h2>Purok directory</h2><p>Manage the puroks within the barangay.</p></div></div><section class="panel"><div class="panel-head"><h3>Add purok</h3></div><form method="post" class="inline-form"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><div class="field" style="margin:0;min-width:230px"><input name="name" required placeholder="e.g. Purok 1"></div><button class="btn">Add purok</button></form></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>PUROK</th><th>RESIDENTS</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['name'])?></td><td><?=number_format($r['residents'])?></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="2" class="empty">No puroks added.</td></tr><?php endif;?></tbody></table></div></section><?php require __DIR__.'/../includes/footer.php';?>

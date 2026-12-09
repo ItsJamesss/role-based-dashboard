@@ -1,0 +1,28 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# PHP / Composer
+vendor/
+composer.lock
+
+# Local environment overrides (keep real credentials out of git)
+config/database.php.local
+
+# Logs
+*.log
+error_log
+logs/
+
+# Build / generated assets
+build/
+dist/
